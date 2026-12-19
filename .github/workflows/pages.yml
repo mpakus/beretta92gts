@@ -1,0 +1,48 @@
+name: Publish viewer to GitHub Pages
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - name: Validate the model and translations
+        run: node beretta-92gts-schema/tests/content.mjs
+      - name: Collect browser assets
+        working-directory: beretta-92gts-schema
+        run: |
+          mkdir -p ../_site/locales ../_site/vendor
+          cp index.html viewer.css viewer.js catalog.js language.js parts.js ../_site/
+          cp locales/*.js ../_site/locales/
+          cp vendor/viewer.js vendor/*.LICENSE ../_site/vendor/
+      - uses: actions/upload-pages-artifact@v4
+        with:
+          path: _site
+
+  deploy:
+    needs: build
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Publish the viewer
+        id: deployment
+        uses: actions/deploy-pages@v4
