@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Beretta 92GTS · Interactive 3D model</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M16 2 29 9v14l-13 7L3 23V9z' fill='%23b83127'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="./viewer.css">
+</head>
+<body>
+<header>
+  <svg class="brand" viewBox="0 0 32 32" aria-hidden="true"><path d="m16 2 13 7.5v13L16 30 3 22.5v-13zM3 9.5 16 17l13-7.5M16 17v13M9.5 5.8l13 7.4"/></svg>
+  <h1>Beretta 92GTS</h1>
+  <span class="subtitle" data-i="model">Interactive 3D model</span>
+  <label class="language">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3 12h18"/></svg>
+    <select id="lang" data-label="lang" aria-label="Language">
+      <option lang="en" value="en">English</option><option lang="ru" value="ru">Русский</option>
+      <option lang="uk" value="uk">Українська</option><option lang="es" value="es">Español</option>
+      <option lang="th" value="th">ไทย</option><option lang="zh-Hans" value="zh-Hans">简体中文</option>
+    </select>
+  </label>
+</header>
+<div class="app" id="app">
+<main class="stage">
+  <div class="tools">
+    <div class="views" role="group" data-label="view">
+      <button data-view="iso" data-i="iso" aria-pressed="true">3/4</button>
+      <button data-view="left" data-i="left">Left</button>
+      <button data-view="right" data-i="right">Right</button>
+      <button data-view="top" data-i="top">Top</button>
+      <button data-view="bottom" data-i="bottom">Bottom</button>
+      <button data-view="front" data-i="front">Front</button>
+      <button data-view="back" data-i="back">Rear</button>
+    </div>
+    <div class="zoom">
+      <button id="zout" data-label="zout">−</button><button id="zin" data-label="zin">+</button>
+      <button id="reset" data-label="reset"><svg viewBox="0 0 24 24"><path d="M3 11a9 9 0 1 1 2 7M3 4v7h7"/></svg></button>
+      <button id="expand" aria-pressed="false" data-label="expand"><svg viewBox="0 0 24 24"><path d="M9 4H4v5m11-5h5v5M9 20H4v-5m11 5h5v-5"/></svg></button>
+    </div>
+  </div>
+  <div class="view" id="view">
+    <canvas id="c" tabindex="0" data-label="model"></canvas>
+    <svg id="leaders" aria-hidden="true"></svg><div id="labels"></div>
+    <div id="tip"></div><div id="toast" role="status"></div>
+    <div id="load" role="status" data-i="loading">Loading 3D model…</div>
+  </div>
+  <div class="dock">
+    <div class="cyc" id="cyc" hidden>
+      <button class="bigbtn" id="play"><svg viewBox="0 0 14 14" id="playIco"></svg><span id="playTx"></span></button>
+      <input type="range" id="scrub" min="0" max="1000" value="0" data-label="phase">
+      <select id="speed" data-label="speed"><option value="0.45" data-i="slow"></option><option value="1" selected data-i="normal"></option><option value="2.6" data-i="fast"></option></select>
+      <button class="sb" id="cycClose" data-label="close">✕</button>
+      <div class="phs" id="phs"></div><div class="cap" id="cap"></div>
+    </div>
+    <div class="bar">
+      <div class="ex"><label for="exp" data-i="explode"></label><input type="range" id="exp" min="0" max="100" value="0"><output id="expV" for="exp"></output></div>
+      <button class="bigbtn" id="fire"><svg viewBox="0 0 14 14"><path d="M3 1.5v11l9-5.5z" fill="currentColor"/></svg><span data-i="cycle"></span></button>
+      <div class="tg">
+        <button class="sb" id="tXray" aria-pressed="false" title="X"><svg viewBox="0 0 24 24"><path d="M3 8V3h5m8 0h5v5M3 16v5h5m8 0h5v-5M3 12h18"/><circle cx="12" cy="12" r="5"/></svg><span data-i="xray"></span></button>
+        <button class="sb" id="tLab" aria-pressed="false" title="L"><svg viewBox="0 0 24 24"><path d="M3 13V4h9l9 9-9 9z"/><circle cx="8" cy="9" r="1"/></svg><span data-i="labels"></span></button>
+        <button class="sb" id="tSch" aria-pressed="false"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="5"/><circle cx="8" cy="15" r="5"/><circle cx="16" cy="15" r="5"/></svg><span data-i="colors"></span></button>
+        <button class="sb" id="tRot" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M10 7C-2 8 0 18 12 18s14-10 2-11m3-3-3 3 3 3"/></svg><span data-i="rotate"></span></button>
+      </div>
+    </div>
+  </div>
+</main>
+<aside id="sidebar">
+  <div class="tabs">
+    <button id="tabInfo" aria-pressed="true" aria-controls="info" data-i="overview">Overview</button>
+    <button id="tabList" aria-pressed="false" aria-controls="list"><span data-i="parts">Parts</span> <span id="count"></span></button>
+  </div>
+  <section id="info" aria-live="polite"></section>
+  <nav id="list" hidden data-label="parts">
+    <div class="find"><input id="q" type="search" data-label="find"></div>
+    <div id="items"></div>
+  </nav>
+</aside>
+</div>
+<script>const locales = {};</script>
+<script src="./locales/en.js"></script>
+<script src="./locales/ru.js"></script>
+<script src="./locales/uk.js"></script>
+<script src="./locales/es.js"></script>
+<script src="./locales/th.js"></script>
+<script src="./locales/zh-Hans.js"></script>
+<script src="./catalog.js"></script>
+<script src="./language.js"></script>
+<script src="./vendor/viewer.js"></script>
+<script src="./parts.js"></script>
+<script src="./viewer.js"></script>
+</body>
+</html>

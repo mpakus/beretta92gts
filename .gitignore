@@ -1,0 +1,14 @@
+.DS_Store
+.env
+.env.*
+.playwright-cli/
+output/
+node_modules/
+.venv/
+__pycache__/
+*.pyc
+*.so
+*.glb
+/_site/
+/*.zip
+/Beretta-92GTS.html
